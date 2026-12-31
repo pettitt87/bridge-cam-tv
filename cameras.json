@@ -9558,6 +9558,137 @@
         "world",
         "golden"
       ]
+    },
+    {
+      "id": "uk_bigben",
+      "name": "Big Ben & Thames Fireworks",
+      "sub": "LONDON, ENGLAND · NYE LIVE COVERAGE",
+      "type": "yt",
+      "vid": "KmsQLjuSmh0",
+      "tags": [
+        "nye",
+        "world",
+        "europe"
+      ],
+      "nyeOff": 0,
+      "nyePri": 1
+    },
+    {
+      "id": "uk_lonbridge",
+      "name": "London Bridge & River Thames 4K",
+      "sub": "LONDON, ENGLAND · BEACH LIFE CAMS",
+      "type": "yt",
+      "vid": "P-NlDyi02LM",
+      "tags": [
+        "nye",
+        "world",
+        "europe"
+      ],
+      "nyeOff": 0
+    },
+    {
+      "id": "uk_towerbridge",
+      "name": "Tower Bridge from the Harpy Houseboat",
+      "sub": "LONDON, ENGLAND · BEACH LIFE CAMS",
+      "type": "yt",
+      "vid": "83sCcioKwWk",
+      "tags": [
+        "nye",
+        "world",
+        "europe"
+      ],
+      "nyeOff": 0
+    },
+    {
+      "id": "uk_lcy",
+      "name": "London Fireworks from City Airport",
+      "sub": "LONDON, ENGLAND · BEACH LIFE CAMS",
+      "type": "yt",
+      "vid": "ZrcscmsH9Io",
+      "tags": [
+        "nye",
+        "world",
+        "europe"
+      ],
+      "nyeOff": 0
+    },
+    {
+      "id": "uk_poole",
+      "name": "Poole Quay 4K",
+      "sub": "POOLE, ENGLAND · BEACH LIFE CAMS",
+      "type": "yt",
+      "vid": "mNiI7CbnxyQ",
+      "tags": [
+        "nye",
+        "world",
+        "europe"
+      ],
+      "nyeOff": 0
+    },
+    {
+      "id": "uk_boscombe",
+      "name": "Boscombe Beach",
+      "sub": "BOURNEMOUTH, ENGLAND · BEACH LIFE CAMS",
+      "type": "yt",
+      "vid": "TuLMVhuSXCg",
+      "tags": [
+        "nye",
+        "world",
+        "europe"
+      ],
+      "nyeOff": 0
+    },
+    {
+      "id": "uk_weymouth",
+      "name": "Weymouth Beach 4K",
+      "sub": "WEYMOUTH, ENGLAND · BEACH LIFE CAMS",
+      "type": "yt",
+      "vid": "oKHp1joZDMU",
+      "tags": [
+        "nye",
+        "world",
+        "europe"
+      ],
+      "nyeOff": 0
+    },
+    {
+      "id": "uk_sandown",
+      "name": "Sandown Beach & Esplanade",
+      "sub": "ISLE OF WIGHT, ENGLAND · LIVE",
+      "type": "yt",
+      "vid": "I0A2zRu1R0Q",
+      "tags": [
+        "nye",
+        "world",
+        "europe"
+      ],
+      "nyeOff": 0
+    },
+    {
+      "id": "uk_warrior",
+      "name": "HMS Warrior — Portsmouth Harbour",
+      "sub": "PORTSMOUTH, ENGLAND · ROYAL NAVY MUSEUMS",
+      "type": "yt",
+      "vid": "RVssQaFXeNI",
+      "tags": [
+        "nye",
+        "world",
+        "europe"
+      ],
+      "nyeOff": 0
+    },
+    {
+      "id": "uk_ryde",
+      "name": "Ryde Pier & the Solent",
+      "sub": "ISLE OF WIGHT, ENGLAND · RAILCAM UK",
+      "type": "yt",
+      "vid": "R1P9v9bEtuk",
+      "tags": [
+        "nye",
+        "world",
+        "europe"
+      ],
+      "nyeOff": 0
     }
   ],
   "dashboard": {

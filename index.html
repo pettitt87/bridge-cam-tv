@@ -703,6 +703,11 @@
     // the last 2 minutes before midnight.
     var cur0 = group.indexOf(activeIdx);
     var minsToGo = bestScore >= 100 ? bestScore - 100 : -1;
+    // Around midnight (5 min before to 15 min after) prefer a marquee feed
+    // (nyePri), e.g. Big Ben for London.
+    if ((minsToGo >= 0 && minsToGo <= 5) || (bestScore < 15)) {
+      for (i = 0; i < group.length; i++) if (cams[group[i]].nyePri) return group[i];
+    }
     if (cur0 !== -1 && minsToGo >= 0 && minsToGo <= 2) return activeIdx;
     return group[Math.floor(now.getTime() / 180000) % group.length];
   }
