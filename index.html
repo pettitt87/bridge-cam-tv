@@ -427,8 +427,10 @@
       for (j = 0; j < allCams.length; j++) {
         if (typeof allCams[j].nyeOff === 'number') nyeCams.push(allCams[j]);
       }
-      // East to west = the order midnight arrives.
-      nyeCams.sort(function (a, b) { return b.nyeOff - a.nyeOff; });
+      // Order midnight arrives from now: partying now first, then next up;
+      // cities whose midnight has passed (e.g. Tokyo) drop to the bottom.
+      var nowN = new Date();
+      nyeCams.sort(function (a, b) { return nyeScore(a, nowN) - nyeScore(b, nowN); });
       if (nyeCams.length) CATS.push({ id: 'nye', name: '🎆 New Year Midnight Chase', cams: nyeCams });
     }
     if (geo.length) {
