@@ -263,11 +263,13 @@
         "chicago",
         "skylines",
         "landmarks",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "IL",
       "lat": 41.879,
-      "lon": -87.636
+      "lon": -87.636,
+      "nyeOff": -6
     },
     {
       "id": "lakefront",
@@ -282,11 +284,13 @@
         "chicago",
         "beaches",
         "skylines",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "IL",
       "lat": 41.9,
-      "lon": -87.61
+      "lon": -87.61,
+      "nyeOff": -6
     },
     {
       "id": "southsky",
@@ -300,11 +304,13 @@
       "tags": [
         "chicago",
         "skylines",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "IL",
       "lat": 41.867,
-      "lon": -87.62
+      "lon": -87.62,
+      "nyeOff": -6
     },
     {
       "id": "midwayec",
@@ -350,11 +356,13 @@
       },
       "tags": [
         "skylines",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "WI",
       "lat": 43.039,
-      "lon": -87.906
+      "lon": -87.906,
+      "nyeOff": -6
     },
     {
       "id": "deshler",
@@ -714,11 +722,13 @@
       },
       "tags": [
         "beaches",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "HI",
       "lat": 20.994,
-      "lon": -156.667
+      "lon": -156.667,
+      "nyeOff": -10
     },
     {
       "id": "northshore",
@@ -732,11 +742,13 @@
       },
       "tags": [
         "beaches",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "HI",
       "lat": 21.66,
-      "lon": -158.05
+      "lon": -158.05,
+      "nyeOff": -10
     },
     {
       "id": "keywest",
@@ -751,11 +763,13 @@
       "tags": [
         "beaches",
         "harbors",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "FL",
       "lat": 24.555,
-      "lon": -81.805
+      "lon": -81.805,
+      "nyeOff": -5
     },
     {
       "id": "portmiami",
@@ -769,11 +783,13 @@
       },
       "tags": [
         "harbors",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "FL",
       "lat": 25.775,
-      "lon": -80.176
+      "lon": -80.176,
+      "nyeOff": -5
     },
     {
       "id": "soolocks",
@@ -847,11 +863,13 @@
       "tags": [
         "harbors",
         "skylines",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "CA",
       "lat": 37.802,
-      "lon": -122.4
+      "lon": -122.4,
+      "nyeOff": -8
     },
     {
       "id": "lakehood",
@@ -866,11 +884,13 @@
       "tags": [
         "harbors",
         "planes",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "AK",
       "lat": 61.181,
-      "lon": -149.972
+      "lon": -149.972,
+      "nyeOff": -9
     },
     {
       "id": "miamiair",
@@ -1173,11 +1193,13 @@
       },
       "tags": [
         "landmarks",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "DC",
       "lat": 38.889,
-      "lon": -77.035
+      "lon": -77.035,
+      "nyeOff": -5
     },
     {
       "id": "cleveland",
@@ -1209,11 +1231,13 @@
       },
       "tags": [
         "skylines",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "PA",
       "lat": 39.953,
-      "lon": -75.165
+      "lon": -75.165,
+      "nyeOff": -5
     },
     {
       "id": "iss",
@@ -1398,11 +1422,13 @@
       "tags": [
         "smalltown",
         "landmarks",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "WY",
       "lat": 43.479,
-      "lon": -110.762
+      "lon": -110.762,
+      "nyeOff": -7
     },
     {
       "id": "roswell",
@@ -1416,11 +1442,13 @@
       },
       "tags": [
         "smalltown",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "NM",
       "lat": 33.394,
-      "lon": -104.523
+      "lon": -104.523,
+      "nyeOff": -7
     },
     {
       "id": "buffalo",
@@ -1612,11 +1640,13 @@
       "tags": [
         "landmarks",
         "volcano",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "NY",
       "lat": 43.082,
-      "lon": -79.075
+      "lon": -79.075,
+      "nyeOff": -5
     },
     {
       "id": "sitka",
@@ -1650,11 +1680,13 @@
       "tags": [
         "landmarks",
         "nightlife",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "NV",
       "lat": 36.091,
-      "lon": -115.184
+      "lon": -115.184,
+      "nyeOff": -8
     },
     {
       "id": "scrub",
@@ -1704,11 +1736,13 @@
       },
       "tags": [
         "landmarks",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "NV",
       "lat": 36.113,
-      "lon": -115.177
+      "lon": -115.177,
+      "nyeOff": -8
     },
     {
       "id": "kansascity",
@@ -1722,11 +1756,13 @@
       },
       "tags": [
         "skylines",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "MO",
       "lat": 39.1,
-      "lon": -94.579
+      "lon": -94.579,
+      "nyeOff": -6
     },
     {
       "id": "summit1v",
@@ -1797,7 +1833,8 @@
       ],
       "state": "LA",
       "lat": 29.958,
-      "lon": -90.064
+      "lon": -90.064,
+      "nyeOff": -6
     },
     {
       "id": "dublin",
@@ -4727,13 +4764,15 @@
       "vid": "cvP_F-c2Upw",
       "tags": [
         "beaches",
-        "nightlife"
+        "nightlife",
+        "nye"
       ],
       "refresh": {
         "channel": "@SanDiegoWebCam",
         "match": "The Rooftop Bar | Oceanside, CA | San Diego Web Cam"
       },
-      "state": "CA"
+      "state": "CA",
+      "nyeOff": -8
     },
     {
       "id": "v_OYqo4dqYjh0",
@@ -4803,13 +4842,15 @@
       "type": "yt",
       "vid": "edz0ux7JClE",
       "tags": [
-        "skylines"
+        "skylines",
+        "nye"
       ],
       "refresh": {
         "channel": "@SanDiegoWebCam",
         "match": "San Diego Web Cam Live (Rotating/Switched Feed) 4K"
       },
-      "state": "CA"
+      "state": "CA",
+      "nyeOff": -8
     },
     {
       "id": "v_ct7IRmzDggk",
@@ -8816,11 +8857,13 @@
       },
       "tags": [
         "landmarks",
-        "golden"
+        "golden",
+        "nye"
       ],
       "state": "DC",
       "lat": 38.898,
-      "lon": -77.037
+      "lon": -77.037,
+      "nyeOff": -5
     },
     {
       "id": "n_HfgIFGbdGJ0",
@@ -9322,12 +9365,14 @@
         "europe",
         "world",
         "landmarks",
-        "golden"
+        "golden",
+        "nye"
       ],
       "refresh": {
         "channel": "@EarthCam",
         "match": "Abbey Road"
-      }
+      },
+      "nyeOff": 0
     },
     {
       "id": "eu_heathrow",

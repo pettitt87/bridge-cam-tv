@@ -45,6 +45,15 @@
   }
   #help.hidden { opacity: 0; }
   #help b { color: #fff; }
+  #nye-big {
+    position: absolute; left: 0; right: 0; top: 38%; z-index: 40;
+    text-align: center; pointer-events: none; display: none;
+    color: #fff; font-family: sans-serif; font-weight: 800;
+    text-shadow: 0 0 24px #f59e0b, 0 0 48px #ef4444, 0 4px 8px #000;
+  }
+  #nye-big .n { font-size: 220px; line-height: 1; }
+  #nye-big .h { font-size: 96px; line-height: 1.1; }
+  #nye-big .c { font-size: 44px; letter-spacing: 6px; margin-top: 12px; color: #fde68a; }
   #overlay {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -184,6 +193,7 @@
 <img id="snap" referrerpolicy="no-referrer" alt="">
 <div id="yt-wrap"></div>
 
+<div id="nye-big"></div>
 <div id="overlay">
   <div class="spinner"></div>
   <div id="overlay-text">LOADING CAMERA LIST...</div>
@@ -412,6 +422,15 @@
     for (j = 0; j < allCams.length; j++) {
       if (typeof allCams[j].lat === 'number') geo.push(allCams[j]);
     }
+    if (isNyeWindow(new Date())) {
+      var nyeCams = [];
+      for (j = 0; j < allCams.length; j++) {
+        if (typeof allCams[j].nyeOff === 'number') nyeCams.push(allCams[j]);
+      }
+      // East to west = the order midnight arrives.
+      nyeCams.sort(function (a, b) { return b.nyeOff - a.nyeOff; });
+      if (nyeCams.length) CATS.push({ id: 'nye', name: '🎆 New Year Midnight Chase', cams: nyeCams });
+    }
     if (geo.length) {
       geo = geo.slice().sort(function (a, b) { return b.lon - a.lon; });
       CATS.push({ id: 'sun_both', name: '☀☾ Golden Hour Chase', cams: geo, chase: 'both' });
@@ -430,7 +449,7 @@
       for (j = 0; j < allCams.length; j++) {
         if (allCams[j].tags && allCams[j].tags.indexOf(cat.id) !== -1) cat.cams.push(allCams[j]);
       }
-      if (cat.cams.length) CATS.push(cat);
+      if (cat.cams.length && findCat(cat.id) === -1) CATS.push(cat);
     }
     // State categories, generated from each camera's `state` code
     var byState = {}, code;
@@ -628,7 +647,8 @@
   function load(catIdx, camIdx) {
     activeCat = catIdx;
     activeIdx = camIdx;
-    var cam = CATS[catIdx].cams[camIdx];
+    var cat = CATS[catIdx];
+    var cam = cat.cams[camIdx];
 
     stopStreams();
     setStatus('connecting');
@@ -652,7 +672,7 @@
     store();
 
     // A chase list is pointless sitting still — start following the sun on entry.
-    if (cat.chase && !rotateTimer) setRotate(true);
+    if ((cat.chase || (cat.id === 'nye' && isNyeWindow(new Date()))) && !rotateTimer) setRotate(true);
   }
 
   function step(delta) {
@@ -661,19 +681,67 @@
   }
 
   /* ── Auto-rotate + NYE midnight chase ── */
-  function nyePick(cams, now) {
+  function nyeScore(cam, now) {
     var utcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
-    var best = -1, bestScore = 1e9, i, cam, localMin, score;
-    for (i = 0; i < cams.length; i++) {
-      cam = cams[i];
-      if (typeof cam.nyeOff !== 'number') continue;
-      localMin = ((utcMin + cam.nyeOff * 60) % 1440 + 1440) % 1440;
-      if (localMin < 45) score = localMin;                 // partying right now
-      else score = 100 + (1440 - localMin);                // minutes until midnight
-      if (score < bestScore) { bestScore = score; best = i; }
-    }
-    return best;
+    var localMin = ((utcMin + cam.nyeOff * 60) % 1440 + 1440) % 1440;
+    if (localMin < 45) return localMin;                    // partying right now
+    return 100 + (1440 - localMin);                        // minutes until midnight
   }
+  function nyePick(cams, now) {
+    var bestScore = 1e9, group = [], i, score;
+    for (i = 0; i < cams.length; i++) {
+      if (typeof cams[i].nyeOff !== 'number') continue;
+      score = nyeScore(cams[i], now);
+      if (score < bestScore) { bestScore = score; group = [i]; }
+      else if (score === bestScore) group.push(i);
+    }
+    if (!group.length) return -1;
+    // Same time zone: keep the current cam if it is in the group, but move on
+    // every 3 minutes so each view in that city gets a turn. Never switch in
+    // the last 2 minutes before midnight.
+    var cur0 = group.indexOf(activeIdx);
+    var minsToGo = bestScore >= 100 ? bestScore - 100 : -1;
+    if (cur0 !== -1 && minsToGo >= 0 && minsToGo <= 2) return activeIdx;
+    return group[Math.floor(now.getTime() / 180000) % group.length];
+  }
+  // Seconds to (positive) or since (negative) the cam's local midnight.
+  function nyeSecs(cam, now) {
+    var utcSec = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
+    var local = ((utcSec + cam.nyeOff * 3600) % 86400 + 86400) % 86400;
+    return local < 2700 ? -local : 86400 - local;
+  }
+  function cityOf(cam) {
+    var c = (cam.sub || cam.name).split(' · ')[0];
+    return c.split(',')[0];
+  }
+  function fmtHMS(t) {
+    var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+  var nyeBig = document.getElementById('nye-big');
+  function nyeTick() {
+    var cam = cur(), now = new Date();
+    if (!cam || typeof cam.nyeOff !== 'number' || !isNyeWindow(now)) {
+      if (nyeBig.style.display !== 'none') nyeBig.style.display = 'none';
+      return;
+    }
+    var t = nyeSecs(cam, now), city = cityOf(cam).toUpperCase(), txt;
+    txt = t > 0 ? '🎆 MIDNIGHT IN ' + city + ' ' + fmtHMS(t)
+                : '🎆 HAPPY NEW YEAR ' + city + ' +' + fmtHMS(-t);
+    camCat.textContent = txt;
+    if (ybCat) ybCat.textContent = txt;
+    if (t > 0 && t <= 60) {
+      nyeBig.innerHTML = '<div class="n">' + t + '</div><div class="c">' + city + '</div>';
+      nyeBig.style.display = 'block';
+    } else if (t <= 0 && t > -90) {
+      nyeBig.innerHTML = '<div class="h">HAPPY NEW YEAR!</div><div class="c">' + city + ' · ' +
+        new Date(now.getTime() + cam.nyeOff * 3600000).getUTCFullYear() + '</div>';
+      nyeBig.style.display = 'block';
+    } else if (nyeBig.style.display !== 'none') {
+      nyeBig.style.display = 'none';
+    }
+  }
+  setInterval(nyeTick, 1000);
   function isNyeWindow(d) {
     var m = d.getUTCMonth(), day = d.getUTCDate();
     return (m === 11 && day === 31) || (m === 0 && day === 1);
@@ -714,7 +782,7 @@
       var chase = cat && cat.chase;
       var nye = cat && cat.id === 'nye' && isNyeWindow(new Date());
       // Golden-hour chases re-evaluate often; the sun moves ~0.25°/min.
-      rotateTimer = setInterval(rotateTick, (chase ? 120 : ROTATE_SECONDS) * 1000);
+      rotateTimer = setInterval(rotateTick, (chase ? 120 : nye ? 20 : ROTATE_SECONDS) * 1000);
       rotBadge.innerHTML = chase
         ? (chase === 'rise' ? '☀ SUNRISE CHASE'
            : chase === 'set' ? '☾ SUNSET CHASE' : '☀☾ GOLDEN HOUR CHASE')
@@ -1495,11 +1563,14 @@
       rebuildCats();
 
       var ci = saved.catId != null ? findCat(saved.catId) : -1;
+      var nyeCi = isNyeWindow(new Date()) ? findCat('nye') : -1;
+      if (nyeCi !== -1) ci = nyeCi;          // New Year's Eve: open on the midnight chase
       if (ci === -1) ci = 0;
       var xi = saved.camId != null ? findCam(ci, saved.camId) : -1;
+      if (nyeCi !== -1) xi = Math.max(0, nyePick(CATS[ci].cams, new Date()));
       if (xi === -1) xi = 0;
       load(ci, xi);
-      if (saved.rotate) setRotate(true);
+      if (saved.rotate && !rotateTimer) setRotate(true);
       applySound();
     } catch (err) {
       overlayTxt.textContent = 'CAMERA LIST ERROR';
