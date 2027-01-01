@@ -305,6 +305,7 @@
   var camsEl     = document.getElementById('menu-cams');
 
   var allCams = [], catDefs = [];
+  var booting = true;
   var CATS = [];
   var activeCat = 0, activeIdx = 0;
   var hls = null, hudTimer = null, retryTimer = null, snapTimer = null;
@@ -647,6 +648,7 @@
   }
 
   function load(catIdx, camIdx) {
+    var enteringCat = catIdx !== activeCat;
     activeCat = catIdx;
     activeIdx = camIdx;
     var cat = CATS[catIdx];
@@ -674,7 +676,8 @@
     store();
 
     // A chase list is pointless sitting still — start following the sun on entry.
-    if ((cat.chase || (cat.id === 'nye' && isNyeWindow(new Date()))) && !rotateTimer) setRotate(true);
+    // Only when the user moves into the list; turning rotate off then sticks.
+    if (enteringCat && !booting && (cat.chase || (cat.id === 'nye' && isNyeWindow(new Date()))) && !rotateTimer) setRotate(true);
   }
 
   function step(delta) {
@@ -686,7 +689,7 @@
   function nyeScore(cam, now) {
     var utcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
     var localMin = ((utcMin + cam.nyeOff * 60) % 1440 + 1440) % 1440;
-    if (localMin < 45) return localMin;                    // partying right now
+    if (localMin < 15) return localMin;                    // midnight just happened (fireworks)
     return 100 + (1440 - localMin);                        // minutes until midnight
   }
   function nyePick(cams, now) {
@@ -715,7 +718,7 @@
   function nyeSecs(cam, now) {
     var utcSec = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
     var local = ((utcSec + cam.nyeOff * 3600) % 86400 + 86400) % 86400;
-    return local < 2700 ? -local : 86400 - local;
+    return local < 900 ? -local : 86400 - local;
   }
   function cityOf(cam) {
     var c = (cam.sub || cam.name).split(' · ')[0];
@@ -1576,7 +1579,9 @@
       var xi = saved.camId != null ? findCam(ci, saved.camId) : -1;
       if (nyeCi !== -1) xi = Math.max(0, nyePick(CATS[ci].cams, new Date()));
       if (xi === -1) xi = 0;
+      activeCat = -1;
       load(ci, xi);
+      booting = false;
       if (saved.rotate && !rotateTimer) setRotate(true);
       applySound();
     } catch (err) {
