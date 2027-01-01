@@ -1381,6 +1381,20 @@
     return '<span class="suntag" style="color:' + color + '">● ' + label + '</span>';
   }
 
+  // Time-to-midnight tag for the New Year list.
+  function nyeTag(c) {
+    if (typeof c.nyeOff !== 'number' || !isNyeWindow(new Date())) return '';
+    var t = nyeSecs(c, new Date()), label, color;
+    if (t <= 0)          { label = '🎆 MIDNIGHT NOW +' + Math.floor(-t / 60) + 'm'; color = '#facc15'; }
+    else if (t > 43200)  { label = '✓ RANG IN ' + Math.floor((86400 - t) / 3600) + 'h AGO'; color = '#4b5563'; }
+    else {
+      var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60);
+      label = '⏳ ' + (h ? h + 'h ' : '') + m + 'm TO MIDNIGHT';
+      color = t <= 3600 ? '#f97316' : '#38bdf8';
+    }
+    return '<span class="suntag" style="color:' + color + '">' + label + '</span>';
+  }
+
   function renderMenu() {
     var i, c, div;
     var items = ctrlItems();
@@ -1408,6 +1422,15 @@
         }
         extra = '<span class="suntag" style="color:#facc15">● ' + hot + ' NOW</span>';
       }
+      if (CATS[i].id === 'nye' && isNyeWindow(new Date())) {
+        var nowQ = new Date(), nx = null, nb = 1e9;
+        for (var r = 0; r < CATS[i].cams.length; r++) {
+          var sc = nyeScore(CATS[i].cams[r], nowQ);
+          if (sc < nb) { nb = sc; nx = CATS[i].cams[r]; }
+        }
+        if (nx) extra = '<span class="suntag" style="color:#facc15">● ' + cityOf(nx).toUpperCase() +
+          (nb < 100 ? ' NOW' : ' ' + fmtHMS(Math.max(0, nyeSecs(nx, nowQ)))) + '</span>';
+      }
       div.innerHTML = CATS[i].name +
         '<span class="cnt">' + CATS[i].cams.length + '</span>' + extra;
       div.onclick = (function (idx) {
@@ -1424,13 +1447,22 @@
         return chaseScore(a, mcat.chase, nowM) - chaseScore(b, mcat.chase, nowM);
       });
     }
+    // New Year list: next midnight first, keeping the playing camera's index valid.
+    if (mcat.id === 'nye' && isNyeWindow(new Date())) {
+      var nowY = new Date(), playing = cur();
+      mcat.cams = mcat.cams.slice().sort(function (a, b) { return nyeScore(a, nowY) - nyeScore(b, nowY); });
+      if (menuCat === activeCat && playing) {
+        var pi = mcat.cams.indexOf(playing);
+        if (pi !== -1) activeIdx = pi;
+      }
+    }
     var cams = mcat.cams;
     for (i = 0; i < cams.length; i++) {
       c = cams[i];
       div = document.createElement('div');
       div.className = 'm-item' + (menuPane === 1 && i === menuIdx ? ' focus' : '');
       div.innerHTML = (favs.indexOf(c.id) !== -1 ? '★ ' : '') + c.name +
-        (mcat.chase ? chaseTag(c, mcat.chase) : sunTag(c)) +
+        (mcat.chase ? chaseTag(c, mcat.chase) : (mcat.id === 'nye' ? nyeTag(c) : sunTag(c))) +
         '<span class="m-sub">' + (c.sub || '') + '</span>';
       div.onclick = (function (catI, camI) {
         return function () { closeMenu(); load(catI, camI); };
